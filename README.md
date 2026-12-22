@@ -1,0 +1,93 @@
+# Escudo · listas firmadas
+
+Listas semanales firmadas para la app **Escudo**: una misma lista alimenta
+los dos escáneres (Vigilante y Anti-fraude) y la de fraudes conocidos.
+GitHub Pages las sirve gratis por HTTPS; Escudo las descarga, verifica la
+firma ECDSA con la clave pública que lleva dentro y solo entonces las
+aplica. El cotejo sigue siendo dentro del móvil: ningún registro sale fuera.
+
+## Qué hay aquí
+
+| Archivo | Qué es |
+|---|---|
+| `vigilante.json` + `.sig` | Dominios de estafa (rojo) y rastreo (ámbar) para Vigilante/Anti-fraude |
+| `fraudes.json` + `.sig` | Últimos fraudes conocidos |
+
+> ✅ **Lista real, versión 3 (22 dic 2026):** `vigilante.json` trae
+> 5.000 dominios reales de Phishing.Database filtrados (902 `.es`,
+> 2.195 con prioridad España) + 22 de rastreo, firmado y verificado.
+> La fuente descargada ese día tenía 393.419 dominios; se retiraron 1.376
+> oficiales protegidos, 14.451 redundantes y 5.986 inválidos.
+
+Direcciones que lee Escudo (con cada `.sig` en la misma dirección + `.sig`):
+
+- `https://arukyapps.github.io/escudo-listas/vigilante.json`
+- `https://arukyapps.github.io/escudo-listas/fraudes.json`
+
+## Fuente y atribución (MIT)
+
+Los dominios de estafa salen de **Phishing.Database**
+(https://github.com/Phishing-Database/Phishing.Database), archivo oficial
+`phishing-domains-ACTIVE.txt` (dominios de phishing activos), con licencia
+MIT. No se copia código de ese proyecto; solo se procesan sus datos.
+
+```
+MIT License
+
+Copyright (c) 2018-2025 Mitchell Krog - @mitchellkrogza
+Copyright (c) 2018-2025 Nissar Chababy - @funilrys
+Copyright (c) 2018-2025 Phishing.Database Contributors - @Phishing-Database
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Cómo se construye la lista (fuera del móvil)
+
+La fuente completa ronda los 388.000 dominios activos: demasiado para una
+app ligera. El procesado, en local:
+
+1. Descarga `phishing-domains-ACTIVE.txt` de la fuente oficial.
+2. Normaliza y descarta IPs, basura y duplicados.
+3. Retira oficiales protegidos (bancos, Microsoft, Google, Meta…) y el
+   rastreo conocido, para no pintar de rojo a un oficial.
+4. Retira subdominios redundantes (si el padre está, cubre a los hijos).
+5. Prioriza España: dominios `.es`, marcas españolas y cebos en español
+   (correos, hacienda, paquete retenido…) van primero.
+6. Corta a **5.000 dominios**, el tope que acepta Escudo, y firma el JSON.
+
+La `version` siempre sube: Escudo rechaza una lista más vieja que la que
+ya tiene (anti-retroceso). Si la firma o el formato fallan, rechaza la
+lista entera y conserva la anterior.
+
+## La clave privada no vive aquí
+
+La firma es ECDSA P-256 con SHA-256. La clave privada se custodia fuera
+de este repositorio y **nunca** se sube a GitHub: quien la tenga puede
+firmar una lista falsa que Escudo aceptaría. La renovación semanal se
+firma en local y se sube el resultado; no se mete la clave en GitHub
+Actions.
+
+## Límites, sin humo
+
+- Puede haber falsos positivos: por eso los oficiales van protegidos y
+  nada se bloquea solo; decide el usuario.
+- Verde es «sin señales en la lista», no una garantía.
+- Un DNS cifrado propio o el DNS privado pueden saltarse el Vigilante.
+- La lista es una selección de 5.000 con prioridad España, no la fuente
+  entera: fuera de esa selección, manda la señal de suplantación de la app.
