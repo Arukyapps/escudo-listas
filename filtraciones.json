@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "version": 1,
+  "updated": "24 de diciembre de 2026",
+  "alerts": [
+    {
+      "id": "endesa-2026-12",
+      "company": "Endesa",
+      "aliases": ["Endesa Energía", "Energía XXI"],
+      "date": "Aviso 24 dic · proveedor atacado",
+      "summary": "Un proveedor tecnológico que gestiona la firma digital de contratos sufrió un ataque. Endesa lo supo el 9 de diciembre y lo notificó a la AEPD.",
+      "leaked": ["Nombre y apellidos", "Teléfono", "Correo", "DNI"],
+      "notLeaked": ["Datos bancarios", "Contraseñas"],
+      "risk": "Llamadas y mensajes suplantándola con tus datos reales.",
+      "source": "Comunicado oficial de Endesa",
+      "sourceUrl": "https://www.endesa.com/es/incidencia"
+    },
+    {
+      "id": "milanuncios-2026-12",
+      "company": "Milanuncios",
+      "aliases": [],
+      "date": "Aviso 22 dic · acceso no autorizado",
+      "summary": "Acceso no autorizado a sus sistemas el 7 de diciembre, comunicado a la AEPD. El alcance puede variar según la cuenta.",
+      "leaked": ["Correo", "Dirección postal de envío"],
+      "notLeaked": ["Contraseñas", "Datos bancarios"],
+      "risk": "Mensajes falsos sobre compras, envíos o pagos que no esperabas.",
+      "source": "Aviso de Milanuncios a sus usuarios",
+      "sourceUrl": "https://www.teknofilo.com/milanuncios-brecha-seguridad-correo-contrasena/"
+    }
+  ]
+}
