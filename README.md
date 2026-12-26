@@ -12,6 +12,7 @@ aplica. El cotejo sigue siendo dentro del móvil: ningún registro sale fuera.
 |---|---|
 | `vigilante.json` + `.sig` | Dominios de estafa (rojo) y rastreo (ámbar) para Vigilante/Anti-fraude |
 | `fraudes.json` + `.sig` | Últimos fraudes conocidos |
+| `antivirus.json` + `.sig` | Apps espía conocidas (paquete+certificado) y huellas SHA-256 de archivos malos Android |
 
 > ✅ **Lista real, versión 3 (22 dic 2026):** `vigilante.json` trae
 > 5.000 dominios reales de Phishing.Database filtrados (902 `.es`,
@@ -23,6 +24,7 @@ Direcciones que lee Escudo (con cada `.sig` en la misma dirección + `.sig`):
 
 - `https://arukyapps.github.io/escudo-listas/vigilante.json`
 - `https://arukyapps.github.io/escudo-listas/fraudes.json`
+- `https://arukyapps.github.io/escudo-listas/antivirus.json`
 
 ## Fuente y atribución (MIT)
 
@@ -91,3 +93,16 @@ Actions.
 - Un DNS cifrado propio o el DNS privado pueden saltarse el Vigilante.
 - La lista es una selección de 5.000 con prioridad España, no la fuente
   entera: fuera de esa selección, manda la señal de suplantación de la app.
+
+## Lista antivirus (semilla v1, 26 dic 2026)
+
+513 paquetes de 133 familias stalkerware con 370 certificados
+y 151 huellas SHA-256 de campañas Android. Fuentes con
+licencia limpia citadas dentro de la lista: Echap /
+Coalition Against Stalkerware (CC BY 4.0, solo stalkerware,
+sin watchware) y ESET Research malware-ioc (BSD-2-Clause,
+Copyright (c) ESET). Freno anti-falso-positivo: protegidos
+de casa/oficiales y consulta CIRCL hashlookup/NSRL por
+huella al generar (151 comprobadas, ninguna conocida buena).
+Caza lo conocido: malware nuevo o con un byte cambiado no
+coincide. Sin aval de las fuentes citadas.
