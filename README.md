@@ -13,18 +13,22 @@ aplica. El cotejo sigue siendo dentro del móvil: ningún registro sale fuera.
 | `vigilante.json` + `.sig` | Dominios de estafa (rojo) y rastreo (ámbar) para Vigilante/Anti-fraude |
 | `fraudes.json` + `.sig` | Últimos fraudes conocidos |
 | `antivirus.json` + `.sig` | Apps espía conocidas (paquete+certificado) y huellas SHA-256 de archivos malos Android |
+| `filtraciones.json` + `.sig` | Avisos de filtraciones de empresas verificadas |
 
-> ✅ **Lista real, versión 3 (22 dic 2026):** `vigilante.json` trae
+> ✅ **Lista real, versión 4 (29 dic 2026):** `vigilante.json` trae
 > 5.000 dominios reales de Phishing.Database filtrados (902 `.es`,
-> 2.195 con prioridad España) + 22 de rastreo, firmado y verificado.
-> La fuente descargada ese día tenía 393.419 dominios; se retiraron 1.376
-> oficiales protegidos, 14.451 redundantes y 5.986 inválidos.
+> 2.402 con prioridad España) + 22 de rastreo, firmado y verificado.
+> La fuente descargada ese día tenía 393.388 dominios y su sha256
+> publicado cuadró; se retiraron 63 oficiales protegidos/rastreo,
+> 14.867 redundantes y 6.085 inválidos. Respecto a la v3 se quedan
+> 4.880 dominios que siguen activos y entran 120 nuevos.
 
 Direcciones que lee Escudo (con cada `.sig` en la misma dirección + `.sig`):
 
 - `https://arukyapps.github.io/escudo-listas/vigilante.json`
 - `https://arukyapps.github.io/escudo-listas/fraudes.json`
 - `https://arukyapps.github.io/escudo-listas/antivirus.json`
+- `https://arukyapps.github.io/escudo-listas/filtraciones.json`
 
 ## Fuente y atribución (MIT)
 
@@ -94,7 +98,7 @@ Actions.
 - La lista es una selección de 5.000 con prioridad España, no la fuente
   entera: fuera de esa selección, manda la señal de suplantación de la app.
 
-## Lista antivirus (semilla v1, 26 dic 2026)
+## Lista antivirus (v2, 29 dic 2026)
 
 513 paquetes de 133 familias stalkerware con 370 certificados
 y 151 huellas SHA-256 de campañas Android. Fuentes con
@@ -105,4 +109,12 @@ Copyright (c) ESET). Freno anti-falso-positivo: protegidos
 de casa/oficiales y consulta CIRCL hashlookup/NSRL por
 huella al generar (151 comprobadas, ninguna conocida buena).
 Caza lo conocido: malware nuevo o con un byte cambiado no
-coincide. Sin aval de las fuentes citadas.
+coincide. Sin aval de las fuentes citadas. La v2 (29 dic 2026)
+regeneró desde las fuentes y salió idéntica en paquetes y
+huellas a la v1: las fuentes no habían cambiado esa semana.
+
+## Fraudes y filtraciones
+
+`fraudes.json` v1 (diciembre de 2026) y `filtraciones.json` v1
+(24 dic 2026, Endesa y Milanuncios verificados) siguen vigentes;
+solo se renuevan cuando hay casos nuevos verificados.
